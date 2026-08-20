@@ -1,0 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lista
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<int> numeros = [];
+
+            while (true)
+            {
+                Console.WriteLine("informe um numero(zero para sair)");
+                int numero = Convert.ToInt32(Console.ReadLine());
+                if (numero == 0)
+                {
+                    break;
+                }
+                numeros.Add(numero);
+            }
+            Console.WriteLine("numeros da lista:" + string.Join(", ", numeros));
+
+            int soma = 0;
+            foreach (int num in numeros)
+            {
+                soma = soma + num;
+            }
+            Console.WriteLine("A soma dos numeros da lista é " + soma);
+
+            int multiplicacao = 1;
+            foreach (int num in numeros)
+            {
+                multiplicacao = multiplicacao * num;
+            }
+            Console.WriteLine("A multiplicação dos numeros da lista é " + multiplicacao);
+
+            int maior = numeros.Max();
+            int menor = numeros.Min();
+            Console.WriteLine("o maior numero é " + maior);
+            Console.WriteLine("o menor numero é " + menor);
+
+
+
+        }
+    }
+}
