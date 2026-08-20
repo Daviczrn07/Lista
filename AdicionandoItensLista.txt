@@ -1,0 +1,31 @@
+﻿using System.Threading.Channels;
+
+namespace Lista
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            //mostrar lista
+            List<string> Bancos = new List<string> { "Banco Do Brasil", "Caixa", "Santander" };
+            foreach (var banco in Bancos)
+            {
+                Console.WriteLine(banco);
+            }
+            for (int i = 0; i < Bancos.Count; i++)
+            {
+                Console.WriteLine(Bancos[i]);
+            }
+            Bancos.ForEach(Console.WriteLine);
+            Bancos.Add("Nubank");
+            Bancos.Insert(2, "Bradesco");
+            Bancos.Remove("Nubank");
+            Bancos.Sort();
+            Bancos.Reverse();
+            Bancos.Count();
+            Bancos.RemoveAt(Bancos.Count() - 1);
+            Bancos.RemoveAt(3);
+            Bancos.Clear();
+        }
+    }
+}

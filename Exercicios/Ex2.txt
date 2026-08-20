@@ -1,0 +1,43 @@
+using System;
+using System.Collections.Generic;
+
+namespace Lista
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<double> P1 = new List<double> { 6.5, 7.0, 10.0, 8.0 };
+            List<double> P2 = new List<double> { 9.5, 6.0, 10.0, 7.0 };
+            double somaP1 = 0;
+            foreach (double nota in P1)
+            {
+                somaP1 += nota;
+            }
+            double mediaP1 = somaP1 / P1.Count;
+
+            double somaP2 = 0;
+            foreach (double nota in P2)
+            {
+                somaP2 += nota;
+            }
+            double mediaP2 = somaP2 / P2.Count;
+
+            Console.WriteLine($"Média Prova 1: {mediaP1:F2}");
+            Console.WriteLine($"Média Prova 2: {mediaP2:F2}");
+
+            if (mediaP1 > mediaP2)
+            {
+                Console.WriteLine("A turma obteve a melhor média na Prova 1.");
+            }
+            else if (mediaP2 > mediaP1)
+            {
+                Console.WriteLine("A turma obteve a melhor média na Prova 2.");
+            }
+            else
+            {
+                Console.WriteLine("A turma obteve a mesma média em ambas as provas.");
+            }
+        }
+    }
+}
