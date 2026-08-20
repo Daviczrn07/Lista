@@ -1,0 +1,71 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lista
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<string> Palavras = [];
+
+            while (true)
+
+            {
+                Console.Write("informe uma palavra (zero para encerrar): ");
+
+                string valor = Console.ReadLine();
+
+
+                if (valor == "0")
+
+                    break;
+
+                if (int.TryParse(valor, out _))
+
+                {
+
+                    Console.WriteLine("Entrada invalida.");
+
+                    continue;
+
+                }
+
+
+                Palavras.Add(valor);
+
+            }
+
+            Console.Write("Digite a palavra que deseja contar: ");
+
+            string palavra = Console.ReadLine();
+
+            int contador = 0;
+
+            foreach (string valor in Palavras)
+
+            {
+
+                if (palavra == valor)
+
+                {
+
+                    contador++;
+
+
+
+                }
+
+            }
+
+            Console.WriteLine($"A palavra: {palavra}, foi escrita {contador} vezes.");
+
+
+
+
+
+
+        }
+    }
+}
