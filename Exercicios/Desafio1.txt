@@ -1,0 +1,55 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Lista
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            //solicitar numeros
+            List<int> numeros = [];
+
+            while (true)
+            {
+                Console.WriteLine("insira um numero(digite '0' para sair)");
+                int numero = Convert.ToInt32(Console.ReadLine());
+                if (numero == 0)
+                {
+                    break;
+                }
+                numeros.Add(numero);
+            }
+            Console.WriteLine("numeros da lista:" + string.Join(", ", numeros));
+
+
+            //separar em par e impar
+            List<int> pares = [];
+            List<int> impares = [];
+            foreach (int num in numeros)
+            {
+                if (num % 2 == 0)
+                {
+                    pares.Add(num);
+                }
+                else
+                {
+                    impares.Add(num);
+                }
+            }
+            Console.WriteLine("numeros impares: " + string.Join(", ", impares));
+            Console.WriteLine("numeros pares: " + string.Join(", ", pares));
+            //ordenar em ordem crescente
+            numeros.Sort();
+            Console.WriteLine("numeros em ordem crescente: " + string.Join(", ", numeros));
+
+            //somar os valores
+            int soma = 0;
+            foreach (int num in numeros)
+            {
+                soma = soma + num;
+            }
+            Console.WriteLine("A soma dos numeros da lista é " + soma);
+        }
+    }
+}
