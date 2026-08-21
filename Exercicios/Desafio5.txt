@@ -1,0 +1,47 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lista
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<string> perguntas = new List<string>
+        {
+            "Telefonou para a vítima?",
+            "Esteve no local do crime?",
+            "Mora perto da vítima?",
+            "Devia para a vítima?",
+            "Já trabalhou com a vítima?"
+        };
+            int RespostaSim = 0;
+            Console.WriteLine("Responda com S/N");
+            for (int i = 0; i < perguntas.Count; i++)
+            {
+                Console.WriteLine($"{perguntas[i]} (S/N)");
+                string resposta = Console.ReadLine()?.Trim().ToUpper();
+
+                if (resposta == "S")
+                {
+                    RespostaSim++;
+                }
+
+                Console.WriteLine("Resultado: ");
+                if (RespostaSim == 5)
+                    Console.WriteLine("Assasino");
+                else if (RespostaSim >= 3 && RespostaSim <= 4)
+                    Console.WriteLine("Cumplice");
+                else if (RespostaSim == 2)
+                    Console.WriteLine("Suspeito");
+                else
+                    Console.WriteLine("Inocente");
+
+
+
+            }
+
+        }
+    }
+}
