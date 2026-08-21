@@ -1,0 +1,45 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lista
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<int> numeros = [];
+
+            while (true)
+            {
+                Console.WriteLine("informe um numero(zero para sair)");
+                int numero = Convert.ToInt32(Console.ReadLine());
+                if (numero == 0)
+                {
+                    break;
+                }
+                numeros.Add(numero);
+            }
+
+            List<int> Repetidos = [];
+            List<int> SemRep = [];
+
+            foreach (int num in numeros)
+            {
+
+                if (!SemRep.Contains(num))
+                {
+                    SemRep.Add(num);
+                }
+                else if (!Repetidos.Contains(num))
+                {
+                    Repetidos.Add(num);
+                }
+            }
+            Console.WriteLine("numeros informados: " + string.Join(", ", numeros));
+            Console.WriteLine($"Números sem repetição: {string.Join(", ", SemRep)}");
+            Console.WriteLine($"Somente números que se repetiram: {string.Join(", ", Repetidos)}");
+        }
+
+    }
+}
